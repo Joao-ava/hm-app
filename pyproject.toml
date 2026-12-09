@@ -7,7 +7,9 @@ authors = [
     { name = "Joao-ava", email = "ajoao781238@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "kagglehub>=1.0.3",
+]
 
 [project.scripts]
 hm-app = "hm_app:main"
