@@ -11,6 +11,9 @@ DATA_DIR.mkdir(exist_ok=True)
 
 # Download latest version
 def get_data_path():
+    if DATA_DIR.glob('*.csv'):
+        return DATA_DIR
+
     kagglehub.login()
     return kagglehub.competition_download(
         'h-and-m-personalized-fashion-recommendations',

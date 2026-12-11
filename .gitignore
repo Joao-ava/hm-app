@@ -224,3 +224,4 @@ __marimo__/
 
 # My app
 .data
+*.db
