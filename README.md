@@ -1,6 +1,16 @@
 # hm-app
 Aplicação simples para treinar criação e integração de modelos de ML
 
+## Data
+
+Os dados estão divididos nas seguintes tabelas.
+
+```mermaid
+erDiagram
+  CUSTOMERS ||--o{ TRANSACTIONS : purchases
+  ARTICLES  ||--o{ TRANSACTIONS : bought_in
+```
+
 ## Install
 
 ```sh
