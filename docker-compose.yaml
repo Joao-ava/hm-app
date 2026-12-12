@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    env_file: .env
+    environment:
+      POSTGRES_DB: ${DB_NAME:-hm_app}
+      POSTGRES_USER: ${DB_USER:-hm_user}
+      POSTGRES_PASSWORD: ${DB_PASS:-hm_pass}
+    ports:
+      - "${DB_EXTERNAL_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

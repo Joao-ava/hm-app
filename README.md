@@ -14,8 +14,10 @@ erDiagram
 ## Install
 
 ```sh
-cp .env.example .env
 uv sync
+cp .env.example .env
+uv run alembic upgrade head
+uv run hm-import
 ```
 
 ## Run
