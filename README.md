@@ -23,14 +23,14 @@ uv sync
 uv run fastapi dev src/hm_app/app.py
 ```
 
-# Lint
+## Lint
 
 ```sh
 uv run ruff check . --fix
 uv run ruff format .
 ```
 
-# Tests
+## Tests
 
 ```sh
 uv run pytest
