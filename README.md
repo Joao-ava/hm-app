@@ -14,6 +14,7 @@ erDiagram
 ## Install
 
 ```sh
+cp .env.example .env
 uv sync
 ```
 
