@@ -6,6 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, registry
 
 table_registry = registry()
 
+
 @table_registry.mapped_as_dataclass()
 class Customer:
     __tablename__ = 'customers'
