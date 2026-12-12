@@ -1,3 +1,4 @@
+import csv
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -15,7 +16,8 @@ faker = Faker()
 def handle_entity(filepath: Path, entity_name: str, make_entity,
                   batch_size=20_000):
     with open(filepath, encoding='utf-8') as file, Session(engine) as session:
-        for index, line in enumerate(file):
+        reader = csv.reader(file)
+        for index, line in enumerate(reader):
             if index == 0:
                 continue
 
@@ -30,9 +32,9 @@ def handle_entity(filepath: Path, entity_name: str, make_entity,
         session.commit()
 
 
-def handle_customer(line: str):
+def handle_customer(values: list[str]):
     (customer_id, fn, active, club_member_status,
-    fashion_news_frequency, age, postal_code) = line.split(',')
+    fashion_news_frequency, age, postal_code) = values
 
     club_member_status if club_member_status else None
     return Customer(id=customer_id, name=faker.name(),
@@ -43,9 +45,7 @@ def handle_customer(line: str):
                     postal_code=postal_code)
 
 
-def handle_article(line: str):
-    values = line.split(',')
-
+def handle_article(values: list[str]):
     return Article(id=values[0], product_code=values[1], prod_name=values[2],
                    product_type_no=values[3], product_type_name=values[4],
                    product_group_name=values[5],
@@ -64,9 +64,7 @@ def handle_article(line: str):
                    detail_desc=values[24])
 
 
-def handle_transactions(line: str):
-    values = line.split(',')
-
+def handle_transactions(values: list[str]):
     year, month, day = [int(item) for item in values[0].split('-')]
 
     return Transactions(t_dat=date(year, month, day), customer_id=values[1],
