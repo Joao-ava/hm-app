@@ -225,3 +225,7 @@ __marimo__/
 # My app
 .data
 *.db
+
+# airflow
+pipelines/logs/
+pipelines/config/airflow.cfg
